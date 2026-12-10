@@ -156,7 +156,7 @@ export const RESUME = {
       rows: [
         {
           k: '{-Development, Programming-}{+XR & real-time 3D+}',
-          v: 'JavaScript (WebXR + Three.js), {-GLSL, Python, -}C# (Unity), C++ (Unreal Engine){+, Apple Vision Pro+}',
+          v: 'JavaScript (WebXR + Three.js), {-GLSL, Python, -}C# (Unity), C++ (Unreal Engine){+, Apple Vision Pro, Meta Quest, Samsung Galaxy, Android XR+}',
         },
         { k: '{+Graphics+}', v: '{+GLSL shaders, real-time rendering, GPU instancing, custom rendering techniques+}' },
         { k: '{+3D capture & neural rendering+}', v: '{+Gaussian splatting, photogrammetry+}' },
@@ -167,7 +167,6 @@ export const RESUME = {
           v: '{+Rapid prototyping, +}VR Mockups, Interface Prototyping, User Research, Co-Design, Research-through-Design{+,+} Qualitative and Quantitative Methods',
         },
         { k: '{+Physical computing+}', v: '{+Microcontrollers, projection mapping, interactive installations+}' },
-        { k: '{+Also+}', v: '{+Python, Node.js+}' },
       ],
     },
   ] as ResumeSection[],

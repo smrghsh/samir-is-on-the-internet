@@ -5,7 +5,7 @@
       <!-- three separate centred paragraphs, one per sentence -->
       <p class="lede hello">hello world!</p>
       <p class="lede">My name is Samir, and I'm a virtual reality developer and creative coder.</p>
-      <p class="lede">I'm currently finishing a PhD program UC Santa Cruz where I research how virtual reality can
+      <p class="lede">I'm currently finishing a PhD program at UC Santa Cruz where I research how virtual reality can
         empower scientists to collaborate on challenging problems such as climate change and biological science.</p>
       <p class="lede">I'm open to work opportunities, and projects of any stage in immersive technology-- reach me at
         <a href="mailto:hello@samir.tech">hello@samir.tech</a>
@@ -16,7 +16,7 @@
     <div class="provenance">
       <p class="bio-label">official and convenient third-person biography</p>
       <div class="len-row">
-        <input class="len" type="range" min="50" max="250" step="50" v-model.number="words"
+        <input class="len" type="range" min="0" :max="BIO_LENGTHS.length - 1" step="1" v-model.number="step"
           aria-label="biography length" />
         <span class="reading-count">{{ wordCount }} words</span>
         <button class="copy" type="button" @click="copyBio">{{ copied ? 'copied' : 'copy to clipboard' }}</button>
@@ -32,9 +32,11 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { BIO_COPY } from '~/utils/bioCopy'
+import { BIO_COPY, BIO_LENGTHS } from '~/utils/bioCopy'
 
-const words = ref(250)
+// the slider steps through BIO_LENGTHS (5, 50, 100 … 250); it starts at the longest
+const step = ref(BIO_LENGTHS.length - 1)
+const words = computed(() => BIO_LENGTHS[step.value])
 const swapping = ref(false)
 
 const paragraphs = computed(() => BIO_COPY[words.value] ?? ['—'])
@@ -186,5 +188,20 @@ watch(words, () => {
 
 .bio-card.swapping p {
   opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .intro .lede.hello { font-size: 0.95rem; }
+  .bio-label { font-size: 0.8rem; }
+  /* one left edge on a phone: the label, the slider and the copy button all
+     start on the gutter line the back link and card sit on (the intro stays
+     centred) */
+  .provenance { text-align: left; }
+  .len-row { gap: 0.6rem 0.8rem; justify-content: flex-start; }
+  /* the slider fills the row beside the word count; the 60% basis keeps the
+     copy button from fitting on that line, so it still drops underneath */
+  .len { flex: 1 1 60%; width: auto; min-width: 0; }
+  .bio-card { margin-bottom: 5vh; }
+  .bio-card p { font-size: 0.98rem; line-height: 1.55; margin-bottom: 0.9rem; }
 }
 </style>

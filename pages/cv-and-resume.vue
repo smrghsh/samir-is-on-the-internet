@@ -2,7 +2,7 @@
   <div class="cv-page">
     <header class="intro">
       <h1 class="name">CV and Resume</h1>
-      <p class="lede">I keep a short <em>one-page resume</em> and a long academic-style <em>CV</em>. Feel free to download these.</p>
+      <p class="lede">I keep a short <em>one-page resume</em> and a long academic-style <em>CV</em>. Read them here, or download the PDFs.</p>
     </header>
 
     <ul class="downloads glass">
@@ -26,6 +26,10 @@
         </a>
       </li>
     </ul>
+
+    <!-- both documents, readable in the page: resume first, CV underneath -->
+    <ResumeDocument />
+    <CvDocument />
   </div>
 </template>
 
@@ -33,16 +37,16 @@
 // PDFs live in /public (served at root).
 const docs = [
   { title: 'Resume', file: 'Resume_Samir_Ghosh-Jun-2026.pdf', pages: '1 page' },
-  { title: 'Curriculum Vitae', file: 'CV_Samir_Ghosh-Oct-2026.pdf', pages: '5 pages' },
+  { title: 'Curriculum Vitae', file: 'CV_Samir_Ghosh-Dec-2026.pdf', pages: '5 pages' },
 ]
 </script>
 
 <style scoped>
-.cv-page { max-width: 720px; margin-inline: auto; }
+.cv-page { max-width: 860px; margin-inline: auto; }
 .intro { padding-bottom: 1.5vh; }
 
 .downloads {
-  list-style: none; margin: 3vh 0 8vh; padding: 0.6rem;
+  list-style: none; margin: 3vh 0 3vh; padding: 0.6rem;
   display: flex; flex-direction: column;
 }
 .downloads li + li { border-top: 1px solid var(--contour-minor); }
@@ -68,5 +72,12 @@ const docs = [
 }
 .body { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .dname { font-family: var(--serif-display); font-weight: 300; font-size: 1.15rem; }
-.meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.04em; }
+.meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint); letter-spacing: 0.04em; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .downloads { padding: 0.3rem; margin: 2vh 0; }
+  .downloads a { gap: 0.7rem; padding: 0.7rem 0.6rem; }
+  .dname { font-size: 1rem; }
+  .meta { font-size: 0.64rem; }
+}
 </style>

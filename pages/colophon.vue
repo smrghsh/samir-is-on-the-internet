@@ -32,4 +32,12 @@
   content: ''; position: absolute; left: 0; top: 0.62em; width: 0.7rem; height: 0;
   border-top: 1.5px solid var(--contour-index);
 }
+
+@media (max-width: 600px) {
+  .colophon :deep(p) { margin-bottom: 1rem; }
+  .colophon :deep(p > strong) { font-size: 1.15rem; margin: 0.2rem 0; }
+  .colophon :deep(ul) { gap: 0.6rem; margin-bottom: 1.2rem; }
+  .colophon :deep(li) { padding-left: 1.15rem; font-size: 0.95rem; line-height: 1.5; }
+  .colophon :deep(li)::before { width: 0.55rem; }
+}
 </style>

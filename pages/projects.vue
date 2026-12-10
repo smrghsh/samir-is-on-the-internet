@@ -2,7 +2,6 @@
   <div class="projects-page">
     <header class="intro">
       <h1 class="name">All Projects</h1>
-      <p class="sub">all projects, newest first</p>
     </header>
 
     <ProjectsContainer label="" />
@@ -17,8 +16,9 @@
 .projects-page { padding-bottom: 10vh; }
 /* this page keeps a left-aligned heading (the other pages centre theirs) */
 .intro { padding-bottom: 3vh; text-align: left; }
-.sub {
-  font-family: var(--mono); font-size: 0.85rem; color: var(--text-dim);
-  letter-spacing: 0.1em; text-transform: uppercase; margin: 1rem 0 0;
+@media (max-width: 600px) {
+  .projects-page { padding-bottom: 6vh; }
+  .intro { padding: 1.5vh 0 1.5vh; }
+  .intro .name { font-size: 2rem; }
 }
 </style>

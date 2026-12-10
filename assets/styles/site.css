@@ -23,7 +23,7 @@
   --contour-index: rgba(140, 238, 226, 0.85);
   --contour-minor: rgba(64, 224, 208, 0.40);
 
-  --gutter: 2.1em;                  /* horizontal inset of every page column */
+  --gutter: 2.1rem;                 /* horizontal inset of every page column */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sans: "Nunito Sans", sans-serif;
   --serif-display: "Raleway", sans-serif;
@@ -49,6 +49,7 @@ html {
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  touch-action: manipulation;       /* no double-tap zoom: quick taps arrive as clicks (triple-tap easter egg) */
 }
 body { background: transparent; }  /* WebGL canvas shows through */
 
@@ -193,6 +194,28 @@ a { color: var(--link); }
 .prose .links { gap: 0.5rem; margin: 0 0 1.6rem; }
 .prose .links a { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
 
+/* ── Phones ──────────────────────────────────────────────────────── */
+/* Denser on a phone: the page gutter and the glass card's padding stack, so
+   both shrink, and prose drops a size, to keep ~45+ characters per line. */
+@media (max-width: 600px) {
+  :root { --gutter: 0.7rem; }
+  .back { margin-top: 1rem; }
+  .intro { padding: 2.5vh 0 1vh; }
+  .intro .lede { font-size: 1rem; line-height: 1.35; margin-top: 0.6rem; }
+  .glass { border-radius: 14px; }
+  .reading { margin: 1.5vh 0 6vh; padding: 1.1rem 0.95rem; }
+  .prose p { font-size: 0.96rem; line-height: 1.55; margin-bottom: 0.9rem; }
+  .prose h2 { font-size: 1.3rem; margin: 1.3rem 0 0.5rem; }
+  .prose h3 { font-size: 1.1rem; margin: 1.3rem 0 0.5rem; }
+  .prose img { margin: 1.1rem 0; }
+  .prose .links { margin-bottom: 1.1rem; }
+}
+
 /* ── Third-party ─────────────────────────────────────────────────── */
 /* lil-gui mounts itself on <body>; keep the "open me!" panel on top */
 .lil-gui.lil-root { z-index: 1000; --width: 286px; }
+/* phones: a full-width closed panel would sit on the back link, so the closed
+   title bar shrinks to its label; it opens at the full 286px */
+@media (max-width: 600px) {
+  .lil-gui.lil-root.lil-closed { --width: 7.5rem; }
+}

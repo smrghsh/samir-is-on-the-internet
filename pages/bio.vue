@@ -12,6 +12,9 @@
       </p>
     </header>
 
+    <!-- a few photos, as recommended -->
+    <BioSlideshow />
+
     <!-- centred label, then the bare length slider + live word count beneath -->
     <div class="provenance">
       <p class="bio-label">official and convenient third-person biography</p>
